@@ -8,10 +8,10 @@
 # raw key lives only in Render's environment and never reaches the browser.
 services:
   - type: web
-    name: damac-valuation
-    env: node
+    name: damac-valuation-app
+    runtime: node
     plan: free
-    buildCommand: ""              # no deps; set to "npm install" only if you add a package.json
+    buildCommand: npm install
     startCommand: node server/server.js
     healthCheckPath: /api/health
     envVars:
@@ -21,3 +21,5 @@ services:
         value: gpt-realtime-2     # optional override
       - key: OPENAI_REALTIME_VOICE
         value: marin              # optional override
+      - key: PROD_ORIGIN
+        value: https://damac-valuation-app.onrender.com
