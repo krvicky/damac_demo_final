@@ -1,0 +1,23 @@
+# render.yaml — Render web service for the DAMAC ValuationIQ realtime token backend
+# ----------------------------------------------------------------------------
+# Deploy the repo to Render as a Node web service. The server has ZERO runtime
+# dependencies (native node:http + global fetch), so no build step is needed.
+#
+# IMPORTANT: set OPENAI_API_KEY in the Render dashboard (Environment tab). It is
+# marked `sync: false` so it is NOT stored in this file or the git repo — the
+# raw key lives only in Render's environment and never reaches the browser.
+services:
+  - type: web
+    name: damac-valuation
+    env: node
+    plan: free
+    buildCommand: ""              # no deps; set to "npm install" only if you add a package.json
+    startCommand: node server/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false               # set this in the Render dashboard — never commit it
+      - key: OPENAI_REALTIME_MODEL
+        value: gpt-realtime-2     # optional override
+      - key: OPENAI_REALTIME_VOICE
+        value: marin              # optional override
